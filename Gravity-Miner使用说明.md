@@ -2,7 +2,7 @@
 
 
 
-1. ### 启动初始gravity节点
+1. ### 启动初始gravity节点(如果已经启动则忽略此步骤)
 
    参考 https://github.com/SHDMT/gravity/wiki/Gravity%E7%A7%81%E9%93%BE%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97(windows)
 
@@ -80,3 +80,4 @@
    ```
 
 5. 启动挖矿,查看挖矿速度，区块数量以及是否委员会信息
+

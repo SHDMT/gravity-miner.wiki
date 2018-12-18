@@ -2,7 +2,25 @@
 
 
 
-1. ### 启动初始gravity节点(如果已经启动则忽略此步骤)
+1. ### 启动初始gravity节点(如果已经启动则忽略此步骤)和挖矿
+
+   1.1 启动节点
+
+   ```bash
+   docker-compose up -d 
+   ```
+
+   1.2 启动挖矿
+
+   ```bash
+   docker exec g1 bash -c "gravity-cli startmining -t 1"
+   docker exec g2 bash -c "gravity-cli startmining -t 1"
+   docker exec g3 bash -c "gravity-cli startmining -t 1"
+   docker exec g4 bash -c "gravity-cli startmining -t 1"
+   docker exec g5 bash -c "gravity-cli startmining -t 1"
+   docker exec g6 bash -c "gravity-cli startmining -t 1"
+   docker exec g7 bash -c "gravity-cli startmining -t 1"
+   ```
 
    参考 https://github.com/SHDMT/gravity/wiki/Gravity%E7%A7%81%E9%93%BE%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97(windows)
 
@@ -52,13 +70,19 @@
    docker pull shdmt/miner
    ```
 
-   3.2 拉取最新的miner代码
+   3.2 启动miner的docker容器
 
    ```
-   docker pull git@github.com:SHDMT/gravity-miner.git
+   docker run --name miner -p 3306:3306 -d shdmt/miner
    ```
 
-   3.3 安装miner
+   3.3 拉取最新的miner代码
+
+   ```
+   git clone git@github.com:SHDMT/gravity-miner.git
+   ```
+
+   3.4 安装miner
 
    ```bash
    cd gravity-miner
@@ -66,7 +90,7 @@
    npm install 
    ```
 
-   3.4 启动miner服务
+   3.5 启动miner服务
 
    ```
    npm start 
@@ -80,4 +104,12 @@
    ```
 
 5. 启动挖矿,查看挖矿速度，区块数量以及是否委员会信息
+
+6. 停止挖矿
+
+
+
+1. 其他
+
+   0.1 删除容器： docker rm -f miner
 
